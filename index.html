@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ольга Шутко: PowerPoint и AI для педагога</title>
+    
+    <!-- ПОДКЛЮЧЕНИЕ ШРИФТОВ (можно заменить на другие) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           ОСНОВНЫЕ СТИЛИ И ПЕРЕМЕННЫЕ
+           Здесь можно менять цвета и настройки
+        ============================================ */
+        :root {
+            /* ЦВЕТОВАЯ ПАЛИТРА - меняйте под свой вкус! */
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --neon-purple: #bf00ff;
+            --neon-yellow: #ffff00;
+            --neon-green: #00ff00;
+            --dark-bg: #1a0033;
+            --card-bg: #2d004d;
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            /* Анимированный градиентный фон */
+            background: linear-gradient(-45deg, #1a0033, #2d004d, #000033, #330033);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ============================================
+           ШАПКА САЙТА
+        ============================================ */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ЛОГОТИП В ШАПКЕ */
+        .site-logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px var(--neon-pink)) 
+                    drop-shadow(0 0 40px var(--neon-blue));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            transition: transform 0.3s ease;
+        }
+
+        .site-logo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        @keyframes logoGlow {
+            from { 
+                filter: drop-shadow(0 0 20px var(--neon-pink)) 
+                        drop-shadow(0 0 30px var(--neon-purple)); 
+            }
+            to { 
+                filter: drop-shadow(0 0 30px var(--neon-blue)) 
+                        drop-shadow(0 0 50px var(--neon-pink)); 
+            }
+        }
+
+        .logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            font-weight: 600;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px var(--neon-pink)); }
+            to { filter: drop-shadow(0 0 30px var(--neon-blue)); }
+        }
+
+        /* ============================================
+           СЕТКА ТОВАРОВ
+        ============================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* ============================================
+           КАРТОЧКА ТОВАРА
+           Здесь стили для каждой карточки
+        ============================================ */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(191, 0, 255, 0.4);
+        }
+
+        /* ФЛАГМАНСКИЙ КУРС - особый стиль */
+        .product-card.flagship {
+            grid-column: 1 / -1;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 4px solid var(--neon-yellow);
+            box-shadow: 0 0 40px rgba(255, 255, 0, 0.5);
+        }
+
+        .flagship-badge {
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: var(--neon-yellow);
+            color: var(--dark-bg);
+            padding: 8px 40px;
+            font-weight: 900;
+            transform: rotate(45deg);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--neon-purple);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+            text-shadow: 0 0 15px var(--neon-pink);
+            margin-bottom: 15px;
+        }
+
+        .product-price.free {
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* КНОПКИ */
+        .btn {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-buy {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.4);
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 0, 255, 0.6);
+        }
+
+        .btn-free {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            color: var(--dark-bg);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-free:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 255, 255, 0.6);
+        }
+
+        /* ============================================
+           МОДАЛЬНОЕ ОКНО
+        ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2d004d, #1a0033);
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 30px;
+            border: 4px solid var(--neon-blue);
+            box-shadow: 0 0 60px rgba(0, 255, 255, 0.5);
+            position: relative;
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--neon-pink);
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--neon-purple);
+        }
+
+        /* КАРУСЕЛЬ ИЗОБРАЖЕНИЙ */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--neon-pink);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev { left: 20px; }
+        .carousel-btn.next { right: 20px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--neon-yellow);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* ИНФОРМАЦИЯ О ТОВАРЕ В МОДАЛЬНОМ ОКНЕ */
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 20px var(--neon-yellow);
+            margin-bottom: 25px;
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .modal-features {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--neon-blue);
+        }
+
+        .modal-features h3 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .modal-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .modal-features li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+        }
+
+        .modal-btn-container {
+            text-align: center;
+        }
+
+        .modal-btn {
+            display: inline-block;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.5);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.7);
+        }
+
+        /* ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkle 3s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .carousel { height: 250px; }
+            .modal-title { font-size: 1.8rem; }
+            .modal-price { font-size: 2rem; }
+            .modal-body { padding: 25px; }
+            .site-logo { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         ШАПКА САЙТА
+         Можно поменять текст и добавить логотип
+    ============================================ -->
+    <header>
+        <!-- ЛОГОТИП -->
+        <img src="image/лого.png" alt="Ольга Шутко - логотип" class="site-logo">
+        
+        <h1 class="logo">✨ Ольга Шутко ✨</h1>
+        <p class="subtitle">PowerPoint и AI для педагога</p>
+    </header>
+
+    <!-- ============================================
+         ОСНОВНОЙ КОНТЕНЕР С ТОВАРАМИ
+    ============================================ -->
+    <div class="container">
+        <div class="products-grid">
+
+            <!-- ============================================
+                 ФЛАГМАНСКИЙ КУРС
+                 Главный продукт - выделен особым стилем
+            ============================================ -->
+            <div class="product-card flagship" data-product="flagship">
+                <div class="flagship-badge">🔥 ХИТ</div>
+                <!-- ЗАМЕНИТЕ src на ссылку на изображение флагманского курса -->
+                <img src="image/1.png" 
+                     alt="Педагогический апгрейд" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">🚀 Педагогический апгрейд</h2>
+                    <p class="product-description">
+                        Полный курс по созданию интерактивных игр в PowerPoint и работе с нейросетями. 
+                        30 уроков + 5 индивидуальных занятий. Создайте 10 игр и получите инструкции для 14+ форматов!
+                    </p>
+                    <div class="product-price">от 4 500 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('flagship')">Подробнее и купить</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 1: Бесплатный продукт
+                 Замените данные на свои
+            ============================================ -->
+            <div class="product-card" data-product="lab">
+                <!-- ЗАМЕНИТЕ src на ваше изображение -->
+                <img src="image/7.png" 
+                     alt="Лаборатория игр" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">🧪 Лаборатория игр</h2>
+                    <p class="product-description">
+                        Бесплатный доступ к базовым шаблонам игр и инструкциям по их созданию
+                    </p>
+                    <div class="product-price free">Бесплатно</div>
+                    <!-- Для бесплатных товаров кнопка другая -->
+                    <button class="btn btn-free" onclick="openModal('lab')">Получить бесплатно</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 2: Скорая помощь
+            ============================================ -->
+            <div class="product-card" data-product="help">
+                <img src="image/2.png" 
+                     alt="Скорая помощь" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">⚡ Скорая помощь</h2>
+                    <p class="product-description">
+                        Шаблоны в PowerPoint для быстрой подготовки уроков. Готовые решения за 5 минут!
+                    </p>
+                    <div class="product-price">750 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('help')">Купить</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 3: Путешествие
+            ============================================ -->
+            <div class="product-card" data-product="travel">
+                <img src="image/4.png" 
+                     alt="Путешествие по игрому полю" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">🎮 Путешествие по игровому полю</h2>
+                    <p class="product-description">
+                        Интерактивные игры-путешествия с анимацией и триггерами для увлекательных уроков
+                    </p>
+                    <div class="product-price">1 490 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('travel')">Купить</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 4: Марафон
+            ============================================ -->
+            <div class="product-card" data-product="marathon">
+                <img src="image/5.png" 
+                     alt="Марафон по мини-играм" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">🏃 Марафон по мини-играм</h2>
+                    <p class="product-description">
+                        Интенсивный курс по созданию разнообразных мини-игр для разных предметов
+                    </p>
+                    <div class="product-price">2 500 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('marathon')">Купить</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 5: Интенсив
+            ============================================ -->
+            <div class="product-card" data-product="intensive">
+                <img src="image/3.png" 
+                     alt="Интенсивный курс" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">📚 Интенсивный курс</h2>
+                    <p class="product-description">
+                        Полный курс по созданию сложных интерактивных пособий и рабочих тетрадей
+                    </p>
+                    <div class="product-price">3 500 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('intensive')">Купить</button>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 КАРТОЧКА ТОВАРА 6: Консультация
+            ============================================ -->
+            <div class="product-card" data-product="consult">
+                <img src="image/6.png" 
+                     alt="Консультация" 
+                     class="product-image">
+                <div class="product-info">
+                    <h2 class="product-title">💬 Консультация</h2>
+                    <p class="product-description">
+                        Индивидуальная консультация по вашим проектам и вопросам создания игр
+                    </p>
+                    <div class="product-price">1 000 ₽</div>
+                    <button class="btn btn-buy" onclick="openModal('consult')">Записаться</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================
+         МОДАЛЬНОЕ ОКНО
+         Здесь показывается подробная информация
+    ============================================ -->
+    <div id="productModal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            
+            <!-- КАРУСЕЛЬ ИЗОБРАЖЕНИЙ -->
+            <div class="carousel">
+                <div class="carousel-slide active">
+                    <img id="carouselImg1" src="" alt="Товар 1">
+                </div>
+                <div class="carousel-slide">
+                    <img id="carouselImg2" src="" alt="Товар 2">
+                </div>
+                <div class="carousel-slide">
+                    <img id="carouselImg3" src="" alt="Товар 3">
+                </div>
+                
+                <button class="carousel-btn prev" onclick="changeSlide(-1)">‹</button>
+                <button class="carousel-btn next" onclick="changeSlide(1)">›</button>
+                
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="goToSlide(0)"></span>
+                    <span class="dot" onclick="goToSlide(1)"></span>
+                    <span class="dot" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+
+            <!-- ИНФОРМАЦИЯ О ТОВАРЕ -->
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">Название товара</h2>
+                <div class="modal-price" id="modalPrice">0 ₽</div>
+                
+                <div class="modal-description" id="modalDescription">
+                    Описание товара...
+                </div>
+
+                <!-- БЛОК С ПРЕИМУЩЕСТВАМИ (можно редактировать) -->
+                <div class="modal-features">
+                    <h3>Что вы получите:</h3>
+                    <ul id="modalFeatures">
+                        <li>Доступ к материалам</li>
+                        <li>Поддержка и консультации</li>
+                        <li>Бонусные материалы</li>
+                    </ul>
+                </div>
+
+                <div class="modal-btn-container">
+                    <!-- ССЫЛКУ НА ОПЛАТУ ВСТАВЛЯЙТЕ ЗДЕСЬ -->
+                    <a href="#" id="modalBuyLink" class="modal-btn" target="_blank">
+                        🛒 Купить сейчас
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Логика работы карусели и модальных окон
+    ============================================ -->
+    <script>
+        // ============================================
+        // ДАННЫЕ О ТОВАРАХ
+        // Здесь хранится информация для модальных окон
+        // РЕДАКТИРУЙТЕ ПОД СВОИ ТОВАРЫ!
+        // ============================================
+        const productsData = {
+            flagship: {
+                title: "🚀 Педагогический апгрейд",
+                price: "от 4 500 ₽",
+                description: `
+                    <p>Полный курс по созданию интерактивных игр в PowerPoint и работе с нейросетями для педагогов!</p>
+                    <br>
+                    <p><strong>30 уроков в записи + 5 индивидуальных занятий</strong></p>
+                    <br>
+                    <p>За время обучения вы создадите 10 игр и получите инструкции ещё для 14+ форматов: викторины, квесты, пазлы, кроссворды и многое другое!</p>
+                    <br>
+                    <p><strong>Тарифы:</strong></p>
+                    <ul>
+                        <li>Модульный (1 модуль) - 4 500 ₽</li>
+                        <li>Мини-группы (4 модуля) - 13 000 ₽</li>
+                        <li>Всё включено (с нейросетями) - 20 000 ₽</li>
+                    </ul>
+                `,
+                features: [
+                    "30 видеоуроков в записи + 5 онлайн-встреч",
+                    "Создание 10 игр во время обучения",
+                    "Инструкции для 14+ форматов игр",
+                    "Модуль по нейросетям (в топовом тарифе)",
+                    "Индивидуальная поддержка 2 месяца",
+                    "Бессрочный доступ к материалам",
+                    "Готовые шаблоны и ресурсы"
+                ],
+                images: [
+                    "image/1.png",
+                    "image/9.png",
+                    "image/11.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            lab: {
+                title: "🧪 Лаборатория игр",
+                price: "Бесплатно",
+                description: "Бесплатный доступ к базовым шаблонам игр и инструкциям. Идеально для знакомства с форматом и начала вашего пути в создании интерактивных материалов!",
+                features: [
+                    "5 базовых шаблонов игр",
+                    "Пошаговые инструкции",
+                    "Доступ к закрытому чату",
+                    "Примеры готовых работ"
+                ],
+                images: [
+                    "image/7.png",
+                    "image/7.png",
+                    "image/7.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            help: {
+                title: "⚡ Скорая помощь: шаблоны в PowerPoint",
+                price: "750 ₽",
+                description: "Готовые шаблоны для быстрой подготовки уроков. Экономьте время и создавайте красивые материалы за 5 минут!",
+                features: [
+                    "20+ готовых шаблонов",
+                    "Инструкции по использованию",
+                    "Возможность редактирования",
+                    "Поддержка в чате"
+                ],
+                images: [
+                    "image/2.png",
+                    "image/2.png",
+                    "image/2.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            travel: {
+                title: "🎮 Путешествие по игромиру",
+                price: "1 490 ₽",
+                description: "Научитесь создавать интерактивные игры-путешествия с анимацией и триггерами. Ваши уроки станут настоящими приключениями!",
+                features: [
+                    "10 форматов игр-путешествий",
+                    "Работа с анимацией и триггерами",
+                    "Готовые примеры",
+                    "Видеоинструкции",
+                    "Чек-листы и шпаргалки"
+                ],
+                images: [
+                    "image/4.png",
+                    "image/4.png",
+                    "image/4.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            marathon: {
+                title: "🏃 Марафон по мини-играм",
+                price: "2 500 ₽",
+                description: "Интенсивный курс по созданию разнообразных мини-игр для разных предметов. Быстрый результат и практические навыки!",
+                features: [
+                    "15+ форматов мини-игр",
+                    "Адаптация под разные предметы",
+                    "Техники быстрой сборки",
+                    "Библиотека ресурсов",
+                    "Закрытый чат участников"
+                ],
+                images: [
+                    "image/5.png",
+                    "image/5.png",
+                    "image/5.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            intensive: {
+                title: "📚 Интенсивный курс",
+                price: "3 500 ₽",
+                description: "Полный курс по созданию сложных интерактивных пособий и мультимедийных рабочих тетрадей. Для тех, кто хочет создавать профессиональные материалы!",
+                features: [
+                    "Создание рабочих тетрадей",
+                    "Интерактивные пособия",
+                    "Работа с мультимедиа",
+                    "Продвинутые техники",
+                    "Индивидуальный разбор проектов"
+                ],
+                images: [
+                    "image/3.png",
+                    "image/3.png",
+                    "image/3.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            },
+            consult: {
+                title: "💬 Индивидуальная консультация",
+                price: "1 000 ₽",
+                description: "Персональная консультация по вашим проектам. Разберу ваши вопросы, помогу с решением конкретных задач и дам рекомендации!",
+                features: [
+                    "60 минут индивидуальной работы",
+                    "Разбор вашего проекта",
+                    "Персональные рекомендации",
+                    "Запись консультации",
+                    "Поддержка после встречи"
+                ],
+                images: [
+                    "image/6.png",
+                    "image/6.png",
+                    "image/6.png"
+                ],
+                buyLink: "https://vk.me/o.shutko"
+            }
+        };
+
+        // Переменные для карусели
+        let currentSlide = 0;
+        let currentProduct = null;
+
+        // ============================================
+        // ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+        // ============================================
+        function openModal(productId) {
+            const product = productsData[productId];
+            if (!product) return;
+
+            currentProduct = product;
+            currentSlide = 0;
+
+            // Заполняем данные
+            document.getElementById('modalTitle').innerHTML = product.title;
+            document.getElementById('modalPrice').textContent = product.price;
+            document.getElementById('modalDescription').innerHTML = product.description;
+            document.getElementById('modalBuyLink').href = product.buyLink;
+
+            // Заполняем преимущества
+            const featuresList = document.getElementById('modalFeatures');
+            featuresList.innerHTML = '';
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            // Заполняем изображения карусели
+            product.images.forEach((img, index) => {
+                const imgElement = document.getElementById(`carouselImg${index + 1}`);
+                if (imgElement) {
+                    imgElement.src = img;
+                }
+            });
+
+            // Показываем модальное окно
+            document.getElementById('productModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Сбрасываем карусель на первый слайд
+            updateCarousel();
+        }
+
+        // ============================================
+        // ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
+        // ============================================
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ============================================
+        // КАРУСЕЛЬ
+        // ============================================
+        function changeSlide(direction) {
+            if (!currentProduct) return;
+            
+            const totalSlides = currentProduct.images.length;
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Автопрокрутка карусели (опционально)
+        setInterval(() => {
+            if (document.getElementById('productModal').style.display === 'block') {
+                changeSlide(1);
+            }
+        }, 5000);
+
+        // ============================================
+        // ДОБАВЛЕНИЕ ДЕКОРАТИВНЫХ ЭФФЕКТОВ
+        // ============================================
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 4000);
+        }
+
+        // Создаем искорки каждые 2 секунды
+        setInterval(createSparkle, 2000);
+    </script>
+</body>
+</html>
